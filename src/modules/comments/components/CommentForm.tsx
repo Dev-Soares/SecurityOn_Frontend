@@ -54,7 +54,7 @@ const CommentForm: React.FC<CommentFormProps> = ({ postId }) => {
 
     if (!isLogged) {
         return (
-            <p className='text-sm text-gray-400 dark:text-gray-500 py-2'>
+            <p className='text-sm text-gray-500 dark:text-gray-400 py-2'>
                 Entre na sua conta para comentar.
             </p>
         )

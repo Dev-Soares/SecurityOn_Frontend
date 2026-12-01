@@ -34,6 +34,14 @@ const PostCommentsDialog: React.FC<PostCommentsDialogProps> = ({ post, userAvata
 
     if (!isOpen) return null
 
+    // Com imagem o desktop precisa de altura fixa: a coluna da mídia é metade do
+    // diálogo e não tem conteúdo próprio para esticá-la. Sem imagem sobra uma coluna
+    // só, e a altura travada abria um vazio embaixo dos comentários — aí o painel
+    // encolhe até o conteúdo e fica mais estreito, na largura de leitura.
+    const sizeByMedia = hasImage
+        ? 'md:h-[85vh] md:max-h-[760px] md:max-w-5xl'
+        : 'md:max-h-[min(85vh,760px)] md:max-w-2xl'
+
     const goToProfile = () => {
         onClose()
         navigateTo(`/profile/${post.userId}`)
@@ -94,8 +102,8 @@ const PostCommentsDialog: React.FC<PostCommentsDialogProps> = ({ post, userAvata
                 role='dialog'
                 aria-modal='true'
                 aria-label={`Comentários do post de ${post.user.name}`}
-                className='relative z-10 flex flex-col w-full h-[85dvh] rounded-t-2xl bg-white dark:bg-gray-900 overflow-hidden animate-sheet-up will-change-transform
-                           md:h-[85vh] md:max-h-[760px] md:w-[92vw] md:max-w-5xl md:flex-row md:rounded-2xl md:animate-zoom-in md:border md:border-gray-200 md:dark:border-gray-800'
+                className={`relative z-10 flex flex-col w-full h-auto max-h-[85dvh] rounded-t-2xl bg-white dark:bg-gray-900 overflow-hidden animate-sheet-up will-change-transform
+                           md:w-[92vw] md:flex-row md:rounded-2xl md:animate-zoom-in md:border md:border-gray-200 md:dark:border-gray-800 ${sizeByMedia}`}
             >
                 {/* Coluna da mídia: só no desktop e só quando o post tem imagem.
                     No mobile o post continua visível no feed atrás da folha. */}

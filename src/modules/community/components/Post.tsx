@@ -99,16 +99,20 @@ const Post: React.FC<PostProps> = ({ post, userAvatarUrl, variant = 'feed' }) =>
             </div>
 
             {/* Mídia: recuada da borda, acompanhando o padding do card.
-                max-h evita que uma imagem em retrato empurre o resto do feed para fora da tela. */}
+                A proporção fixa dá a todo card a mesma altura de mídia e reserva o espaço
+                antes da imagem carregar. Retrato e panorama entram com corte de centro
+                previsível, em vez de cada imagem decidir a própria altura. */}
             {hasImage ? (
                 <div className='px-5'>
-                    <img
-                        src={post.imgUrl!}
-                        alt=''
-                        loading='lazy'
-                        onError={() => setImgFailed(true)}
-                        className='w-full max-h-56 sm:max-h-72 object-cover rounded-xl bg-gray-200 dark:bg-gray-800'
-                    />
+                    <div className='w-full aspect-3/2 overflow-hidden rounded-xl bg-gray-200 dark:bg-gray-800'>
+                        <img
+                            src={post.imgUrl!}
+                            alt=''
+                            loading='lazy'
+                            onError={() => setImgFailed(true)}
+                            className='w-full h-full object-cover'
+                        />
+                    </div>
                 </div>
             ) : (
                 <div className='px-5 pb-1'>{caption}</div>

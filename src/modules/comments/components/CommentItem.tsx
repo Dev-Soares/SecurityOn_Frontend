@@ -156,7 +156,9 @@ const CommentItem: React.FC<CommentItemProps> = ({ comment, postAuthorId }) => {
                     tabIndex={hasActions ? 0 : undefined}
                     aria-haspopup={hasActions ? 'menu' : undefined}
                     aria-expanded={hasActions ? isMenuOpen : undefined}
-                    className={`bg-white dark:bg-gray-800 rounded-2xl px-4 py-2.5 flex flex-col gap-1 transition-colors duration-200 ${hasActions ? 'cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-700/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500' : ''}`}
+                    // A bolha precisa destacar do painel do diálogo, que é branco no tema
+                    // claro: bg-white aqui some no fundo e o comentário vira texto solto.
+                    className={`bg-gray-100 dark:bg-gray-800 rounded-2xl px-4 py-2.5 flex flex-col gap-1 transition-colors duration-200 ${hasActions ? 'cursor-pointer hover:bg-gray-200 dark:hover:bg-gray-700/60 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500' : ''}`}
                 >
                     <div className='flex items-center justify-between gap-2'>
                         <button
@@ -168,7 +170,7 @@ const CommentItem: React.FC<CommentItemProps> = ({ comment, postAuthorId }) => {
                         >
                             {comment.user.name}
                         </button>
-                        <span className='text-xs text-gray-400 dark:text-gray-500 shrink-0'>{formattedDate}</span>
+                        <span className='text-xs text-gray-500 dark:text-gray-400 shrink-0'>{formattedDate}</span>
                     </div>
 
                     <p className='text-sm text-gray-800 dark:text-gray-200 leading-relaxed wrap-break-word'>

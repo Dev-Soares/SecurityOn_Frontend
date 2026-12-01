@@ -41,7 +41,7 @@ const CommentList: React.FC<CommentListProps> = ({ postId, postAuthorId }) => {
             )}
 
             {!isLoading && !isError && comments.length === 0 && (
-                <p className='text-sm text-gray-400 dark:text-gray-500 text-center py-6'>
+                <p className='text-sm text-gray-500 dark:text-gray-400 text-center py-6'>
                     Nenhum comentário ainda. Seja o primeiro.
                 </p>
             )}
